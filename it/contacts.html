@@ -1,0 +1,15 @@
+---
+title: contatti
+permalink: /it/contatti/
+---
+
+<h1>{{ page.title }}</h1>
+
+<ul class="list">
+    {%- if site.email %}
+    <li><a href="mailto:{{ site.email }}">Email</a></li>
+    {%- endif %}
+    {%- for link in site.data.links %}
+    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+    {%- endfor %}
+</ul>

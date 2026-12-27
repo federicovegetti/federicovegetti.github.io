@@ -1,0 +1,24 @@
+---
+title: cose
+permalink: /it/cose/
+---
+
+<h1>{{ page.title }}</h1>
+
+<p>Cose che scrivo ogni tanto, qui o altrove.</p>
+
+<ul class="list">
+{%- for post in site.posts %}
+    <li><span class="year">{{ post.date | date: "%Y" }}</span> <a href="{{ post.url }}">{{ post.title }}</a>{% if post.lang != page.lang %} <span class="note">({{ post.lang | upcase }})</span>{% endif %}</li>
+{%- endfor %}
+</ul>
+
+{% if site.data.elsewhere.size > 0 %}
+<h2>{{ site.data.i18n[page.lang].elsewhere }}</h2>
+<ul class="list">
+{%- assign items = site.data.elsewhere | sort: "date" | reverse %}
+{%- for item in items %}
+    <li><span class="year">{{ item.date | date: "%Y" }}</span> <a href="{{ item.url }}">{{ item.title }}</a> <span class="note">{{ item.where }}</span></li>
+{%- endfor %}
+</ul>
+{% endif %}

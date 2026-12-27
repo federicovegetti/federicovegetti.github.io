@@ -1,19 +1,14 @@
 ---
 layout: default
 ---
-<h1>{{ page.title }}</h1>
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign m = page.date | date: "%-m" | minus: 1 -%}
+{%- assign things = t.nav | where: "file", "things" | first -%}
+<article>
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} {{ t.months[m] }} {{ page.date | date: "%Y" }}</time></p>
 
-<p class="post-meta">
-    {% if page.categories.size > 0 %}
-    	<a class="categories" href="{{ site.url }}{{ site.baseurl }}/categories/index.html#{{ page.categories | cgi_encode }}" data-toggle="tooltip" rel="tag">{{ page.categories | array_to_sentence_string }}</a> |
-    {% endif %}
-    <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-	{{ page.date | date_to_string }}
-    </time>
-</p>
+    {{ content }}
+</article>
 
-<div class="post">
-	
-	{{ content }}
-
-</div>
+<p class="back"><a href="{{ things.url | relative_url }}">&larr; {{ t.back_to_things }}</a></p>

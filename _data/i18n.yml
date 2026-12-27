@@ -1,0 +1,48 @@
+# Menu and short texts in both languages.
+# `file` is the page's file name (the same in the main folder and in it/).
+en:
+  home: /
+  nav:
+    - { file: research, title: research, url: /research/ }
+    - { file: teaching, title: teaching, url: /teaching/ }
+    - { file: music,    title: music,    url: /music/ }
+    - { file: things,   title: things,   url: /things/ }
+    - { file: contacts, title: contacts, url: /contacts/ }
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  back_to_things: all things
+  elsewhere: elsewhere
+  pubs:
+    articles: Peer Reviewed Journal Articles
+    books: Books
+    chapters: Book Chapters
+    reports: Policy Reports
+    working: Working papers that will never get published but are cool
+    posters: Posters
+    theses: Theses
+    with: with
+    and_many_more: and many, many more
+    replication: Replication Material
+    psypost: PsyPost article
+it:
+  home: /it/
+  nav:
+    - { file: research, title: ricerca,   url: /it/ricerca/ }
+    - { file: teaching, title: didattica, url: /it/didattica/ }
+    - { file: music,    title: musica,    url: /it/musica/ }
+    - { file: things,   title: cose,      url: /it/cose/ }
+    - { file: contacts, title: contatti,  url: /it/contatti/ }
+  months: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]
+  back_to_things: tutte le cose
+  elsewhere: altrove
+  pubs:
+    articles: Articoli su riviste scientifiche
+    books: Libri
+    chapters: Capitoli di libri
+    reports: Policy Report
+    working: Working paper che non verranno mai pubblicati ma ci sono affezionato
+    posters: Poster
+    theses: Tesi
+    with: con
+    and_many_more: e molti, molti altri
+    replication: Materiale di replica
+    psypost: Articolo su PsyPost

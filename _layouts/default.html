@@ -1,20 +1,72 @@
+{%- assign lang = page.lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- comment -%} Find this page's translation: research.html <-> it/research.html {%- endcomment -%}
+{%- assign alt = nil -%}
+{%- assign path_start = page.path | slice: 0, 3 -%}
+{%- if lang == "en" -%}
+    {%- assign alt_path = "it/" | append: page.path -%}
+{%- elsif path_start == "it/" -%}
+    {%- assign alt_path = page.path | remove_first: "it/" -%}
+{%- endif -%}
+{%- if alt_path -%}{%- assign alt = site.pages | where: "path", alt_path | first -%}{%- endif -%}
+{%- if alt -%}{%- assign alt_url = alt.url -%}{%- elsif lang == "en" -%}{%- assign alt_url = "/it/" -%}{%- else -%}{%- assign alt_url = "/" -%}{%- endif -%}
 <!DOCTYPE html>
-<html>
-	
-	{% include head.html %}
-		
-	<body>
-		
-		<!-- add header with page title and navigation links -->
-		{% include header.html %}
+<html lang="{{ lang }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.url == t.home %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" href="/favicon.png">
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+    {%- if alt %}
+    <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url | absolute_url }}">
+    <script>
+    /* First visit only: Italian browsers get the Italian page, all others the
+       English one. After that the choice is remembered (ITA / ENG changes it). */
+    (function () {
+        var pref;
+        try { pref = localStorage.getItem("lang"); } catch (e) {}
+        if (pref || /bot|crawl|spider|slurp/i.test(navigator.userAgent)) return;
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        pref = /^it\b/i.test(first) ? "it" : "en";
+        try { localStorage.setItem("lang", pref); } catch (e) {}
+        if (pref !== "{{ lang }}") location.replace("{{ alt.url | relative_url }}" + location.hash);
+    })();
+    </script>
+    {%- endif %}
+    {%- if page.math %}
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+    {%- endif %}
+</head>
+<body>
 
-				
-			{{ content }}
-			
-		<!-- add footer with links to email, etc. -->
-		{% include footer.html %}
+<header>
+    <h1><a class="title" href="{{ t.home | relative_url }}">{{ site.title }}</a></h1>
+    <nav>
+        <ul>
+            {%- for item in t.nav %}
+            <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.section == item.file %} class="active"{% endif %}>{{ item.title }}</a></li>
+            {%- endfor %}
+        </ul>
+    </nav>
+    {%- capture switch %}<a href="{{ alt_url | relative_url }}" onclick="try{localStorage.setItem('lang','{% if lang == "en" %}it{% else %}en{% endif %}')}catch(e){}">{% if lang == "en" %}ITA{% else %}ENG{% endif %}</a>{% endcapture %}
+    <p class="lang">{% if lang == "en" %}{{ switch }} / <span class="current">ENG</span>{% else %}<span class="current">ITA</span> / {{ switch }}{% endif %}</p>
+</header>
 
-		
-	</body>
+<main>
+{{ content }}
+</main>
 
+<script>
+/* Open links to other websites in a new tab. */
+document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+});
+</script>
+
+</body>
 </html>

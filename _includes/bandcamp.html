@@ -1,0 +1,7 @@
+{%- comment -%}
+Bandcamp player. In a page or post:
+    {% include bandcamp.html album="2716331669" %}
+    {% include bandcamp.html track="1234567890" %}     (a single song)
+The numbers are in Bandcamp's Share / Embed code ("album=..." or "track=...").
+{%- endcomment -%}
+<div class="embed bandcamp"><iframe src="https://bandcamp.com/EmbeddedPlayer/{% if include.track %}track={{ include.track }}{% else %}album={{ include.album }}{% endif %}/size=large/bgcol=ffffff/linkcol=da3114/tracklist=false/artwork=small/transparent=true/" loading="lazy" title="Bandcamp" seamless></iframe></div>

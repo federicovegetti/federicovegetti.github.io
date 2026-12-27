@@ -1,0 +1,6 @@
+# Links on the contacts page, in this order (email comes first, from _config.yml).
+- { title: ResearchGate,   url: "https://www.researchgate.net/profile/Federico-Vegetti" }
+- { title: LinkedIn,       url: "https://www.linkedin.com/in/federicovegetti" }
+- { title: Google Scholar, url: "https://scholar.google.com/citations?user=uvOX_m8AAAAJ" }
+- { title: ORCID,          url: "https://orcid.org/0000-0002-1541-114X" }
+- { title: GitHub,         url: "https://github.com/federicovegetti" }

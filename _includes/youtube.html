@@ -1,0 +1,7 @@
+{%- comment -%}
+YouTube video. In a page or post, paste the video's link (or just its ID):
+    {% include youtube.html id="https://www.youtube.com/watch?v=dQw4w9WgXcQ" %}
+Uses YouTube's privacy mode: no tracking cookies until someone presses play.
+{%- endcomment -%}
+{%- assign id = include.id | split: "v=" | last | split: "&" | first | split: "/" | last | split: "?" | first -%}
+<div class="embed video"><iframe src="https://www.youtube-nocookie.com/embed/{{ id }}" loading="lazy" title="YouTube" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
